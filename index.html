@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soi Đồ Thật — Bảng Kiểm Định Đỏ / Xanh Cho Gia Đình</title>
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --ink: #12151A;
+      --muted: #525B68;
+      --line: #DDDBD3;
+      --red-bg: #FEF2F2;
+      --red-ink: #B91C1C;
+      --red-line: #FECACA;
+      --green-bg: #ECFDF5;
+      --green-ink: #047857;
+      --green-line: #A7F3D0;
+      --amber: #D97706;
+      --cta: #12151A;
+      --cta-accent: #EA580C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell { max-width: 780px; margin: 0 auto; padding: 24px 16px 72px; }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .badge-lab {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: var(--ink);
+      color: #FFF;
+      border-radius: 4px;
+    }
+    .updated { font-size: 13px; color: var(--muted); }
+    h1 {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .lead { font-size: 15px; color: var(--muted); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin: 18px 0 22px;
+      scrollbar-width: none;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+    }
+
+    .category-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .cat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cat-title { font-size: 20px; font-weight: 800; letter-spacing: -0.015em; }
+    .cat-std { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) {
+      .verdict-grid { grid-template-columns: 1fr; }
+    }
+    .verdict-box {
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .verdict-red {
+      background: var(--red-bg);
+      border: 1px solid var(--red-line);
+    }
+    .verdict-green {
+      background: var(--green-bg);
+      border: 1px solid var(--green-line);
+    }
+    .verdict-label {
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .verdict-red .verdict-label { color: var(--red-ink); }
+    .verdict-green .verdict-label { color: var(--green-ink); }
+    .verdict-box ul { padding-left: 18px; }
+    .verdict-box li { margin-bottom: 4px; }
+
+    .sku-list { display: flex; flex-direction: column; gap: 10px; }
+    .sku-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #FAFAF8;
+    }
+    @media (max-width: 560px) {
+      .sku-card { flex-direction: column; align-items: flex-start; }
+      .sku-btn { width: 100%; text-align: center; }
+    }
+    .sku-name { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+    .sku-spec { font-size: 13px; color: var(--muted); }
+    .sku-price { font-size: 13px; font-weight: 700; color: var(--green-ink); margin-top: 3px; }
+    .sku-btn {
+      flex: 0 0 auto;
+      text-decoration: none;
+      background: var(--cta-accent);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .kit-banner {
+      margin-top: 28px;
+      background: var(--ink);
+      color: #FFF;
+      border-radius: 14px;
+      padding: 24px 20px;
+    }
+    .kit-tag {
+      display: inline-block;
+      background: #F59E0B;
+      color: #12151A;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .kit-banner h2 { font-size: 21px; font-weight: 800; margin-bottom: 8px; line-height: 1.25; }
+    .kit-banner p { font-size: 14px; color: #CBD5E1; margin-bottom: 16px; }
+    .kit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .kit-price { font-size: 24px; font-weight: 800; color: #FCD34D; }
+    .kit-price span { font-size: 14px; color: #94A3B8; text-decoration: line-through; font-weight: 500; margin-left: 6px; }
+    .kit-btn {
+      background: #FFF;
+      color: var(--ink);
+      border: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 24, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      background: #FFF;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .modal p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .qr-box {
+      border: 1.5px dashed var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      background: #F8FAFC;
+      text-align: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .close-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand-row">
+        <span class="badge-lab">SOI ĐỒ THẬT · BẢNG KIỂM ĐỊNH</span>
+        <span class="updated">Chuẩn TCVN & Thực Nghiệm 2026</span>
+      </div>
+      <h1>Bảng Đỏ / Xanh: Chọn Đúng Đồ Điện, Nhà Bếp & Phụ Kiện An Toàn</h1>
+      <p class="lead">Tổng hợp thông số vật lý thật (tiết diện đồng, ngưỡng chịu nhiệt, hiệu suất Wh) và danh sách gian hàng chính hãng đạt chuẩn.</p>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-filter="all">Tất cả danh mục</button>
+      <button class="tab-btn" data-filter="ocam">⚡ Ổ Cắm & Điện</button>
+      <button class="tab-btn" data-filter="chao">🍳 Chảo & Nồi Bếp</button>
+      <button class="tab-btn" data-filter="sac">🔋 Sạc GaN & Pin</button>
+      <button class="tab-btn" data-filter="nuoc">💧 Lõi Lọc Nước</button>
+    </nav>
+
+    <main id="catalog"></main>
+
+    <section class="kit-banner">
+      <span class="kit-tag">SỔ TAY TRA CỨU GIA ĐÌNH 2026</span>
+      <h2>Cẩm Nang 50 Điểm Tử Huyệt Khi Mua Đồ Điện – Nồi Chảo – Sạc Pin & Mẹo Quét Nhãn Năng Lượng Thật</h2>
+      <p>Bản PDF chữ to dễ tra cứu cho cả gia đình: công thức tính công suất dây dẫn TCVN, bảng ký hiệu nhựa & Inox an toàn thực phẩm, và cách kiểm tra tem Bộ Công Thương trong 10 giây.</p>
+      <div class="kit-row">
+        <div class="kit-price">79.000đ <span>199.000đ</span></div>
+        <button class="kit-btn" id="openKitBtn">Nhận Sổ Tay Qua VietQR →</button>
+      </div>
+    </section>
+
+    <footer>
+      Lưu ý minh bạch: Các liên kết gian hàng bên trên dẫn trực tiếp tới Shopee Mall / Gian hàng chính hãng để tránh hàng giả trôi nổi. Trang có thể nhận một khoản hoa hồng nhỏ từ sàn thương mại điện tử mà không làm thay đổi giá mua của bạn.
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="kitModal">
+    <div class="modal">
+      <h3>Nhận Sổ Tay Kiểm Định Gia Đình 2026 (PDF)</h3>
+      <p>Chuyển khoản đúng cú pháp bên dưới để nhận ngay bản PDF đầy đủ qua tin nhắn Facebook Page <strong>Soi Đồ Thật</strong>:</p>
+      <div class="qr-box" id="qrConfigBox">
+        <strong>Số tiền:</strong> 79.000 VND<br />
+        <strong>Nội dung CK:</strong> <code>SOIDOTHAT + SĐT/Tên FB</code><br />
+        <span style="display:block;margin-top:8px;color:#64748B;">(Cập nhật mã ảnh VietQR SePay/Casso của bạn trong biến <code>PAYMENT_CONFIG</code> của trang này)</span>
+      </div>
+      <button class="close-btn" id="closeKitBtn">Đóng cửa sổ</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH LINK AFFILIATE SHOPEE MALL XTRA / ACCESSTRADE D2C TẠI ĐÂY
+    // Thay URL tìm kiếm Mall mặc định bằng shortlink Hoa Hồng Xtra của bạn
+    // =========================================================================
+    const DATA = [
+      {
+        id: "ocam",
+        title: "⚡ Ổ Cắm Điện Chịu Tải Nồi Lẩu & Bếp Từ",
+        standard: "TCVN 6610 / IEC 60884 · Tiết diện >= 1.5mm²",
+        red: [
+          "Vỏ ngoài in '4.000W' giá 50k–80k nhưng dây dẫn chỉ 0.3–0.5mm² nhôm mạ đồng.",
+          "Lá tiếp xúc mỏng không đàn hồi → cắm vài lần bị lỏng, đánh tia lửa điện nóng chảy nhựa.",
+          "Không có rơ-le nhiệt tự ngắt khi cắm chung nồi lẩu 2.000W + ấm siêu tốc."
+        ],
+        green: [
+          "Dây đồng nguyên chất tiết diện tối thiểu 3×1.5mm² (chịu tải thật 2.500W–3.300W).",
+          "Nhíp đồng hợp kim đàn hồi ôm chặt chân phích + vỏ nhựa ABS/PC chịu nhiệt 750°C.",
+          "Có cầu dao rơ-le nhiệt tự nhảy ngắt mạch ngay khi quá tải."
+        ],
+        skus: [
+          {
+            name: "Ổ cắm kéo dài Lioa công suất cao 3.300W (Có rơ-le tự ngắt)",
+            spec: "Dây đồng chuẩn, nhíp đồng đàn hồi, bảo vệ quá tải CB riêng cho bếp lẩu/bếp từ.",
+            price: "Tham khảo: ~175.000đ – 290.000đ · Gian hàng chính hãng",
+            url: "https://shopee.vn/search?keyword=%E1%BB%95%20c%E1%BA%AFm%20lioa%203300w&mall=1"
+          },
+          {
+            name: "Ổ cắm Điện Quang chống quá tải công suất lớn (Nhựa ABS chống cháy)",
+            spec: "Lỗ cắm đa năng có màn che an toàn trẻ em, mạch ngắt tự động khi vượt tải.",
+            price: "Tham khảo: ~165.000đ – 260.000đ · Shopee Mall",
+            url: "https://shopee.vn/search?keyword=%E1%BB%95%20c%E1%BA%AFm%20%C4%91i%E1%BB%87n%20quang%20ch%E1%BB%8Bu%20t%E1%BA%A3i&mall=1"
+          },
+          {
+            name: "Ổ cắm tích hợp cổng sạc nhanh GaN Ugreen / Xiaomi 2.500W",
+            spec: "Phù hợp bàn làm việc & đầu giường: đồng thanh liền khối + chip bảo vệ quá nhiệt.",
+            price: "Tham khảo: ~290.000đ – 490.000đ · Shopee Mall Xtra",
+            url: "https://shopee.vn/search?keyword=%E1%BB%95%20c%E1%BA%AFm%20ugreen%202500w&mall=1"
+          }
+        ]
+      },
+      {
+        id: "chao",
+        title: "🍳 Chảo & Nồi Nấu Ăn Gia Đình An Toàn Nhiệt",
+        standard: "Ngưỡng phân hủy PTFE ~260°C · Chuẩn PFOA-Free & Inox 304",
+        red: [
+          "Chảo chống dính giá rẻ đã tróc đáy lộ lớp nhôm thô nhưng vẫn dùng rang mặn, đun lửa lớn.",
+          "Đun chảo chống dính không có thức ăn trên bếp từ công suất max (vượt 260°C trong 90 giây).",
+          "Inox pha tạp không ghi rõ mác thép 304 / 18-10 dễ thôi nhiễm kim loại khi nấu canh chua."
+        ],
+        green: [
+          "Món xào lửa lớn, kho mặn, nấu canh chua: Dùng chảo/nồi Inox 304 hoặc 316 đúc liền khối (bền 5–10 năm).",
+          "Món chiên trứng, cá lửa vừa: Dùng chảo chống dính PFOA-Free hoặc phủ Gốm khoáng chính hãng, thay mới ngay khi tróc.",
+          "Đáy dập nổi rõ ký hiệu Inox 304 (18/10) hoặc chứng nhận an toàn tiếp xúc thực phẩm."
+        ],
+        skus: [
+          {
+            name: "Chảo Inox 304 nguyên khối 3 lớp liền thân Elmich Trimax",
+            spec: "Không lớp phủ hóa chất, xào nấu lửa lớn thoải mái, truyền nhiệt đều không phồng đáy.",
+            price: "Tham khảo: ~420.000đ – 790.000đ · Elmich Official Mall",
+            url: "https://shopee.vn/search?keyword=ch%E1%BA%A3o%20inox%20304%20elmich%20trimax&mall=1"
+          },
+          {
+            name: "Chảo phủ Gốm Ceramic an toàn LocknLock (Không chứa PFAS/PFOA)",
+            spec: "Bề mặt gốm khoáng dễ vệ sinh cho các món chiên ít dầu ở nhiệt độ vừa.",
+            price: "Tham khảo: ~350.000đ – 650.000đ · LocknLock Official Mall",
+            url: "https://shopee.vn/search?keyword=ch%E1%BA%A3o%20ceramic%20locknlock&mall=1"
+          }
+        ]
+      },
+      {
+        id: "sac",
+        title: "🔋 Củ Sạc GaN, Cáp E-Marker & Pin Dự Phòng Dung Lượng Thật",
+        standard: "Công thức Wh thật: Dung lượng trả ra ≈ 60%–65% số mAh in trên vỏ",
+        red: [
+          "Pin dự phòng in '20.000mAh' giá 99k–130k nhẹ bẫng hoặc nặng bất thường do độn túi cát bên trong.",
+          "Củ sạc nhái 50k cắt bỏ tụ lọc nhiễu & cảm biến nhiệt → loạn cảm ứng và phồng pin khi sạc đêm.",
+          "Cáp sạc 60W–100W giá rẻ không có chip E-Marker làm nóng rực đầu cắm USB-C."
+        ],
+        green: [
+          "Kiểm tra thông số Wh in nhỏ mặt sau (Pin 10.000mAh chuẩn ~ 37Wh, sạc thực tế ~6.000–6.500mAh ở 5V).",
+          "Chọn củ sạc bán dẫn GaN của hãng lớn có kiểm soát nhiệt độ đa điểm.",
+          "Dùng cáp bọc dù tích hợp chip E-Marker tự nhận diện dòng điện chuẩn cho điện thoại/laptop."
+        ],
+        skus: [
+          {
+            name: "Củ sạc nhanh bán dẫn GaN Ugreen Nexode 30W / 65W",
+            spec: "Chip kiểm soát nhiệt thông minh, kích thước gọn, tương thích PD cho cả iPhone & Android.",
+            price: "Tham khảo: ~219.000đ – 520.000đ · Ugreen Official Mall",
+            url: "https://shopee.vn/search?keyword=c%E1%BB%A7%20s%E1%BA%A1c%20gan%20ugreen&mall=1"
+          },
+          {
+            name: "Pin sạc dự phòng Anker / Baseus dung lượng chuẩn (Có ghi rõ Wh đạt chuẩn bay)",
+            spec: "Cell Li-Polymer mật độ cao, mạch chống quá dòng, mang lên máy bay hợp lệ (<100Wh).",
+            price: "Tham khảo: ~390.000đ – 850.000đ · Shopee Mall Xtra",
+            url: "https://shopee.vn/search?keyword=pin%20d%E1%BB%B1%20ph%C3%B2ng%20anker%2010000mah&mall=1"
+          }
+        ]
+      },
+      {
+        id: "nuoc",
+        title: "💧 Lõi Lọc Nước RO Chính Hãng & Bút Thử TDS",
+        standard: "Màng lọc RO kích thước khe hở 0.0001 micron · Kiểm tra bằng bút TDS",
+        red: [
+          "Đầu lọc gắn vòi 39k–49k quảng cáo 'uống trực tiếp' nhưng ruột chỉ có bông gòn & hạt sứ thô.",
+          "Bộ lõi lọc 1-2-3 và màng RO nhái bao bì bán trôi nổi làm chỉ số TDS sau lọc cao ngang nước máy.",
+          "Quên thay lõi thô quá 9–12 tháng khiến bùn cặn làm rách màng RO chính."
+        ],
+        green: [
+          "Dùng bút đo TDS (chỉ ~120k) thử định kỳ: nước sau màng RO chuẩn thường đạt dưới 20–35 ppm.",
+          "Mua lõi thay thế đúng tem xác thực QR chính hãng từ gian hàng gốc."
+        ],
+        skus: [
+          {
+            name: "Bộ lõi lọc thô & màng RO Karofi / Kangaroo chính hãng (Có tem QR)",
+            spec: "Đúng chuẩn kích thước máy gia đình, màng đúc kín chống tái nhiễm khuẩn.",
+            price: "Tham khảo: ~180.000đ – 650.000đ · Official Mall",
+            url: "https://shopee.vn/search?keyword=l%C3%B5i%20l%E1%BB%8Dc%20n%C6%B0%E1%BB%9Bc%20karofi%20ch%C3%ADnh%20h%C3%A3ng&mall=1"
+          },
+          {
+            name: "Bút thử độ tinh khiết nước uống Xiaomi Mi TDS Tester",
+            spec: "Bấm 3 giây hiện ngay tổng chất rắn hòa tan để biết chính xác lúc nào màng RO bị thủng.",
+            price: "Tham khảo: ~135.000đ – 180.000đ · Shopee Mall",
+            url: "https://shopee.vn/search?keyword=b%C3%BAt%20th%E1%BB%AD%20n%C6%B0%E1%BB%9Bc%20xiaomi%20tds&mall=1"
+          }
+        ]
+      }
+    ];
+
+    const catalogEl = document.getElementById("catalog");
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+
+    function render(filter) {
+      const items = filter === "all" ? DATA : DATA.filter(d => d.id === filter);
+      catalogEl.innerHTML = items.map(cat => `
+        <section class="category-section">
+          <div class="cat-header">
+            <h2 class="cat-title">${cat.title}</h2>
+            <span class="cat-std">${cat.standard}</span>
+          </div>
+          <div class="verdict-grid">
+            <div class="verdict-box verdict-red">
+              <span class="verdict-label">🔴 BẢNG ĐỎ — DẤU HIỆU NÊN TRÁNH</span>
+              <ul>${cat.red.map(r => `<li>${r}</li>`).join("")}</ul>
+            </div>
+            <div class="verdict-box verdict-green">
+              <span class="verdict-label">🟢 BẢNG XANH — TIÊU CHUẨN NÊN MUA</span>
+              <ul>${cat.green.map(g => `<li>${g}</li>`).join("")}</ul>
+            </div>
+          </div>
+          <div class="sku-list">
+            ${cat.skus.map(s => `
+              <div class="sku-card">
+                <div>
+                  <div class="sku-name">${s.name}</div>
+                  <div class="sku-spec">${s.spec}</div>
+                  <div class="sku-price">${s.price}</div>
+                </div>
+                <a class="sku-btn" href="${s.url}" target="_blank" rel="noopener noreferrer">Xem Gian Hàng Chuẩn →</a>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+
+      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.filter === filter));
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => render(btn.dataset.filter));
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const kw = (params.get("kw") || "all").toLowerCase();
+    const valid = ["all", "ocam", "chao", "sac", "nuoc"];
+    render(valid.includes(kw) ? kw : "all");
+
+    const modal = document.getElementById("kitModal");
+    document.getElementById("openKitBtn").addEventListener("click", () => { modal.style.display = "flex"; });
+    document.getElementById("closeKitBtn").addEventListener("click", () => { modal.style.display = "none"; });
+    modal.addEventListener("click", e => { if (e.target === modal) modal.style.display = "none"; });
+  </script>
+</body>
+</html>
